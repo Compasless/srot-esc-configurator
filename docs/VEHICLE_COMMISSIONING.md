@@ -23,7 +23,7 @@ Use a versioned JSON schema with explicit incomplete/unverified states. A draft 
 
 ```json
 {
-  "schema": "mongla.thruster-commissioning/1",
+  "schema": "arati.thruster-commissioning/1",
   "vehicle_id": "REQUIRED",
   "cad_geometry_sha256": null,
   "configuration_generation": null,
@@ -71,7 +71,7 @@ Separate a software readback state from physical qualification. `firmware_verifi
 4. Disconnect and explicitly change banks. Clear channel selections and pending operations so bank A channel 1 cannot inherit bank B's record. Re-enumerate identities; do not infer identity from the connector position.
 5. Join all seven units into the vehicle record. Record the verified controller-output mapping and the unused slot. Apply field updates to existing physical identities, never by a bare global `channel` number.
 6. Complete external polarity, neutral/reversal, thrust/current/temperature and fault tests. Import signed or hashed results as evidence without energizing motors from the configurator.
-7. Export the complete manifest, board parameters and exact firmware bundle for the vehicle release. Mongla and Hengla should check the profile/calibration hash and enabled mask when approving the corresponding autonomy profile.
+7. Export the complete manifest, board parameters and exact firmware bundle for the vehicle release. Arati and Hengla should check the profile/calibration hash and enabled mask when approving the corresponding autonomy profile.
 
 The flasher is an off-vehicle bench tool; it is not a MAVLink participant. Keep live thrust tests in the explicitly controlled vehicle/bench procedure. There is no need to add a motor slider to the firmware web configurator.
 
