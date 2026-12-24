@@ -1,6 +1,6 @@
 # Seven-thruster vehicle commissioning and firmware provenance
 
-Reviewed configurator: [`Compasless/srot-esc-configurator@3c3f7bb84d706e8bf0c0262f920a25f94c00e15f`](https://github.com/Compasless/srot-esc-configurator/tree/3c3f7bb84d706e8bf0c0262f920a25f94c00e15f). Reviewed flasher dependency: [`Compasless/srot-esc-flasher@c30b843be4f7ffdf4eddaf360af30e1237712d01`](https://github.com/Compasless/srot-esc-flasher/tree/c30b843be4f7ffdf4eddaf360af30e1237712d01). Date: 2026-11-30.
+Reviewed configurator: [`Compasless/srot-esc-configurator@3c3f7bb84d706e8bf0c0262f920a25f94c00e15f`](https://github.com/Compasless/srot-esc-configurator/tree/3c3f7bb84d706e8bf0c0262f920a25f94c00e15f). Reviewed flasher dependency: [`Compasless/srot-esc-flasher@dbd270c1eb0244f40801ae29f92fb995f0b0a803`](https://github.com/Compasless/srot-esc-flasher/tree/dbd270c1eb0244f40801ae29f92fb995f0b0a803). Date: 2026-11-30.
 
 ## Current implementation and the missing vehicle layer
 
@@ -28,7 +28,7 @@ Use a versioned JSON schema with explicit incomplete/unverified states. A draft 
   "cad_geometry_sha256": null,
   "configuration_generation": null,
   "configurator_commit": "3c3f7bb84d706e8bf0c0262f920a25f94c00e15f",
-  "flasher_commit": "c30b843be4f7ffdf4eddaf360af30e1237712d01",
+  "flasher_commit": "dbd270c1eb0244f40801ae29f92fb995f0b0a803",
   "controller_output_slots": 8,
   "expected_installed_thrusters": 7,
   "units": [
@@ -79,7 +79,7 @@ The flasher is an off-vehicle bench tool; it is not a MAVLink participant. Keep 
 
 The flasher's full-page receive fix is present: `4Way.cpp:284–300` requests up to 260 bytes into a 300-byte buffer for a 256-byte read with ACK/CRC, and guards short replies. Preserve immediate receive after transmit and the non-yielding bit-bang sampling rules. The interface mode starts as ARM and is corrected by `DeviceInitFlash` (`4Way.cpp:8–23,104–170`); keep protocol preflight requiring successful identity initialization before erase/write. This review did not fully validate every raw-flasher command sequence or malicious-client input path.
 
-Bondor and the LoRa bridge at `srot-ground-station@444f29a87c4eaaa9370c56784e842e355421de2a` mirror command and movement constants in `bondor/src/shared/protocol.ts`. Add display support for profile identity, disabled outputs, RPM age/sign confidence and trigger/clock diagnostics when the firmware schema lands. Use the direct companion link for high-rate timing/vision, not the four-Hz LoRa slot. Bondor's bench wildcard of `FS_GCS_COMPID=0` must remain visibly distinguishable from the companion-specific flight configuration; saving it persistently affects later failsafe identity.
+Bondor and the LoRa bridge at `srot-ground-station@2223c671adbaf7ad1622dccdde67bef26eeecfba` mirror command and movement constants in `bondor/src/shared/protocol.ts`. Add display support for profile identity, disabled outputs, RPM age/sign confidence and trigger/clock diagnostics when the firmware schema lands. Use the direct companion link for high-rate timing/vision, not the four-Hz LoRa slot. Bondor's bench wildcard of `FS_GCS_COMPID=0` must remain visibly distinguishable from the companion-specific flight configuration; saving it persistently affects later failsafe identity.
 
 ## Implementation acceptance
 
